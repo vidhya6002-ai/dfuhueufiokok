@@ -1,0 +1,347 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--teal50:#E1F5EE;--teal100:#9FE1CB;--teal400:#1D9E75;--teal600:#0F6E56;--teal800:#085041;
+--purple50:#EEEDFE;--purple400:#7F77DD;--purple600:#534AB7;--purple800:#3C3489;
+--coral50:#FAECE7;--coral400:#D85A30;--coral600:#993C1D;
+--amber50:#FAEEDA;--amber400:#BA7517;
+--gray50:#F1EFE8;--gray100:#D3D1C7;--gray400:#888780;--gray600:#5F5E5A;
+}
+body{font-family:'DM Sans',var(--font-sans),sans-serif}
+.wrap{padding:1.5rem 0}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hero-left{}
+.hero-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal600);font-weight:500;margin-bottom:6px}
+.hero-title{font-family:'DM Serif Display',var(--font-serif),serif;font-size:32px;line-height:1.1;color:var(--color-text-primary);font-weight:400}
+.hero-title em{font-style:italic;color:var(--teal600)}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);margin-top:6px}
+.stat-chips{display:flex;gap:8px;flex-wrap:wrap}
+.stat-chip{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:99px;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.stat-chip span{font-weight:500;color:var(--color-text-primary);margin-right:4px}
+.nav-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.75rem}
+.nb{padding:8px 16px;border:0.5px solid var(--color-border-tertiary);border-radius:99px;font-size:13px;color:var(--color-text-secondary);background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.nb:hover{border-color:var(--teal400);color:var(--teal600)}
+.nb.on{background:var(--teal50);border-color:var(--teal400);color:var(--teal800);font-weight:500}
+.panel{display:none}.panel.vis{display:block}
+.section-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);font-weight:500;margin-bottom:14px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:5px;letter-spacing:.03em}
+.fld input,.fld select{width:100%;padding:10px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;font-family:'DM Sans',sans-serif}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--teal400)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{padding:10px 22px;border-radius:99px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .2s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-teal{background:var(--teal600);color:#fff;border-color:var(--teal600)}
+.btn-teal:hover{background:var(--teal800);border-color:var(--teal800);color:#fff}
+.btn-sm{padding:7px 16px;font-size:12px}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:1.25rem}
+.schip{padding:9px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);font-size:13px;cursor:pointer;transition:all .2s;background:var(--color-background-primary);color:var(--color-text-secondary);line-height:1.3}
+.schip:hover{border-color:var(--teal400);color:var(--teal800)}
+.schip.sel{background:var(--teal50);border-color:var(--teal400);color:var(--teal800);font-weight:500}
+.toast{padding:12px 16px;border-radius:var(--border-radius-lg);font-size:13px;margin-bottom:1rem;display:none}
+.toast.ok{background:var(--teal50);color:var(--teal800);border:0.5px solid var(--teal400);display:block}
+.toast.err{background:var(--coral50);color:var(--coral600);border:0.5px solid var(--coral400);display:block}
+.info-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.row:last-child{border-bottom:none}
+.row .k{color:var(--color-text-secondary)}.row .v{font-weight:500;color:var(--color-text-primary)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:500}
+.pill-wait{background:var(--amber50);color:var(--amber400)}
+.pill-prog{background:var(--purple50);color:var(--purple800)}
+.pill-done{background:var(--teal50);color:var(--teal800)}
+.pill-canc{background:var(--gray50);color:var(--gray600)}
+.token-wrap{text-align:center;padding:1.5rem 1rem;border:0.5px dashed var(--teal400);border-radius:var(--border-radius-lg);margin:1rem 0}
+.token-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal600);margin-bottom:6px}
+.token-num{font-family:'DM Serif Display',serif;font-size:40px;color:var(--teal800);letter-spacing:.06em}
+.token-meta{font-size:13px;color:var(--color-text-secondary);margin-top:6px}
+.pat-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.pat-row:last-child{border-bottom:none}
+.avi{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.avi-t{background:var(--teal50);color:var(--teal800)}
+.avi-p{background:var(--purple50);color:var(--purple800)}
+.avi-c{background:var(--coral50);color:var(--coral600)}
+.pat-info{flex:1}
+.pat-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.pat-meta{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.id-tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--gray50);color:var(--gray600);white-space:nowrap}
+.dept-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.dept-row:last-child{border-bottom:none}
+.dept-dot{width:8px;height:8px;border-radius:50%;background:var(--teal400);flex-shrink:0}
+.dept-info{flex:1}
+.dept-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.dept-doc{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.dept-room{font-size:12px;color:var(--color-text-secondary);margin-left:auto;text-align:right;white-space:nowrap}
+.qbar-wrap{display:flex;align-items:center;gap:10px}
+.qbar{height:4px;width:80px;border-radius:2px;background:var(--color-background-secondary);overflow:hidden}
+.qbar-fill{height:100%;border-radius:2px;background:var(--teal400);transition:width .4s}
+.analysis-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.analysis-item:last-child{border-bottom:none}
+.a-dot{width:6px;height:6px;border-radius:50%;background:var(--teal400);flex-shrink:0}
+.a-dot.top{background:var(--teal600);width:8px;height:8px}
+.a-dept{flex:1;color:var(--color-text-primary)}
+.a-cnt{color:var(--teal800);font-weight:500;font-size:12px}
+.rec-card{background:var(--teal50);border:0.5px solid var(--teal400);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.rec-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal600);margin-bottom:6px}
+.rec-dept{font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal800)}
+.rec-meta{font-size:13px;color:var(--teal600);margin-top:4px}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--color-text-tertiary);font-size:13px}
+.step{display:none}.step.on{display:block}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+</style>
+
+<h2 class="sr-only">Hospital Management System — aesthetic interface with patient registration, appointment booking, and queue management</h2>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Hospital Management System</div>
+      <div class="hero-title">Patient care,<br><em>beautifully</em> organised</div>
+      <div class="hero-sub" id="hero-sub">Ready to register patients and book appointments</div>
+    </div>
+    <div class="stat-chips" id="stat-chips">
+      <div class="stat-chip"><span id="sc-p">0</span>patients</div>
+      <div class="stat-chip"><span id="sc-a">0</span>appointments</div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nb on" onclick="nav('register',this)">Register patient</button>
+    <button class="nb" onclick="nav('book',this)">Book appointment</button>
+    <button class="nb" onclick="nav('view',this)">View appointment</button>
+    <button class="nb" onclick="nav('queue',this)">Queue status</button>
+    <button class="nb" onclick="nav('patients',this)">All patients</button>
+    <button class="nb" onclick="nav('depts',this)">Departments</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- REGISTER -->
+  <div id="p-register" class="panel vis">
+    <div class="section-label">New patient</div>
+    <div class="g2">
+      <div class="fld" style="grid-column:1/-1"><label>Full name</label><input id="rn" placeholder="e.g. Priya Nambiar"></div>
+      <div class="fld"><label>Age</label><input id="ra" type="number" placeholder="28" min="0" max="120"></div>
+      <div class="fld"><label>Gender</label><select id="rg"><option value="">Select...</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="fld"><label>Contact</label><input id="rc" placeholder="+91 98765 43210"></div>
+      <div class="fld"><label>Blood group</label><select id="rb"><option value="">Select...</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div class="fld" style="grid-column:1/-1"><label>Address</label><input id="raddr" placeholder="Street, City, State"></div>
+    </div>
+    <button class="btn btn-teal" onclick="doRegister()">Register patient</button>
+  </div>
+
+  <!-- BOOK -->
+  <div id="p-book" class="panel">
+    <div id="bs1" class="step on">
+      <div class="section-label">Select patient</div>
+      <div class="fld" style="max-width:360px"><label>Patient</label><select id="bpid"><option value="">Choose...</option></select></div>
+      <div class="section-label">Select symptoms</div>
+      <div class="chip-grid" id="symp-grid"></div>
+      <button class="btn btn-teal" onclick="doAnalyse()">Analyse &amp; recommend</button>
+    </div>
+    <div id="bs2" class="step">
+      <div class="section-label">Symptom analysis</div>
+      <div class="info-card" id="analysis-out"></div>
+      <div id="rec-out"></div>
+      <div class="action-row">
+        <button class="btn btn-sm" onclick="goStep(1)">← Back</button>
+        <button class="btn btn-teal btn-sm" onclick="doBook()">Confirm booking</button>
+      </div>
+    </div>
+    <div id="bs3" class="step">
+      <div id="book-done"></div>
+      <button class="btn btn-sm" onclick="resetBook()" style="margin-top:1rem">Book another</button>
+    </div>
+  </div>
+
+  <!-- VIEW -->
+  <div id="p-view" class="panel">
+    <div class="section-label">Look up appointment</div>
+    <div style="display:flex;gap:10px;align-items:flex-end;max-width:380px;margin-bottom:1rem">
+      <div class="fld" style="flex:1;margin-bottom:0"><label>Appointment ID</label><input id="vid" placeholder="APT00001" style="text-transform:uppercase"></div>
+      <button class="btn btn-teal btn-sm" onclick="doView()">Search</button>
+    </div>
+    <div id="view-out"></div>
+    <div id="view-actions" style="display:none">
+      <hr class="divider">
+      <div class="section-label">Update status</div>
+      <div class="action-row">
+        <button class="btn btn-sm" onclick="setStatus('WAITING')">Waiting</button>
+        <button class="btn btn-sm" style="background:var(--purple50);color:var(--purple800);border-color:var(--purple400)" onclick="setStatus('IN_PROGRESS')">In progress</button>
+        <button class="btn btn-sm" style="background:var(--teal50);color:var(--teal800);border-color:var(--teal400)" onclick="setStatus('COMPLETED')">Completed</button>
+        <button class="btn btn-sm" style="background:var(--coral50);color:var(--coral600);border-color:var(--coral400)" onclick="setStatus('CANCELLED')">Cancelled</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUEUE -->
+  <div id="p-queue" class="panel">
+    <div class="section-label">Live queue by department</div>
+    <div id="queue-out"></div>
+  </div>
+
+  <!-- PATIENTS -->
+  <div id="p-patients" class="panel">
+    <div class="section-label">Registered patients</div>
+    <div id="pts-out"></div>
+  </div>
+
+  <!-- DEPTS -->
+  <div id="p-depts" class="panel">
+    <div class="section-label">All departments</div>
+    <div id="depts-out"></div>
+  </div>
+</div>
+
+<script>
+const DEPTS=[
+  {k:'DERMATOLOGY',n:'Dermatology',doc:'Dr. Meera Iyer',room:'2B',wait:22},
+  {k:'ORTHOPEDICS',n:'Orthopedics',doc:'Dr. Rajan Pillai',room:'3A',wait:35},
+  {k:'CARDIOLOGY',n:'Cardiology',doc:'Dr. Suresh Balan',room:'1C',wait:18},
+  {k:'NEUROLOGY',n:'Neurology',doc:'Dr. Priya Nair',room:'4D',wait:40},
+  {k:'PULMONOLOGY',n:'Pulmonology',doc:'Dr. Anand Kumar',room:'2A',wait:28},
+  {k:'GASTROENTEROLOGY',n:'Gastroenterology',doc:'Dr. Kavya Rao',room:'1B',wait:15},
+  {k:'ENDOCRINOLOGY',n:'Endocrinology',doc:'Dr. Sanjay Das',room:'3C',wait:30},
+  {k:'OPHTHALMOLOGY',n:'Ophthalmology',doc:'Dr. Lata Menon',room:'2C',wait:20},
+  {k:'GENERAL',n:'General Medicine',doc:'Dr. Arjun Verma',room:'OPD',wait:10},
+];
+const SYMPS=[
+  {d:'Fever / Chills',k:'GENERAL'},{d:'Fatigue / Weakness',k:'GENERAL'},
+  {d:'Headache / Migraine',k:'NEUROLOGY'},{d:'Dizziness / Vertigo',k:'NEUROLOGY'},
+  {d:'Chest Pain',k:'CARDIOLOGY'},{d:'Heart Palpitations',k:'CARDIOLOGY'},
+  {d:'Shortness of Breath',k:'PULMONOLOGY'},{d:'Persistent Cough',k:'PULMONOLOGY'},
+  {d:'Skin Rash / Itching',k:'DERMATOLOGY'},{d:'Acne / Skin Issues',k:'DERMATOLOGY'},
+  {d:'Joint Pain',k:'ORTHOPEDICS'},{d:'Bone / Back Pain',k:'ORTHOPEDICS'},
+  {d:'Stomach Pain',k:'GASTROENTEROLOGY'},{d:'Nausea / Vomiting',k:'GASTROENTEROLOGY'},
+  {d:'High Blood Sugar',k:'ENDOCRINOLOGY'},{d:'Eye Problems',k:'OPHTHALMOLOGY'},
+];
+const AVIA=['avi-t','avi-p','avi-c'];
+let patients={},appts={},queues={},pCtr=1,aCtr=1,selSymps=[],curAppt=null;
+DEPTS.forEach(d=>queues[d.k]=[]);
+function gd(k){return DEPTS.find(d=>d.k===k)}
+function toast(msg,ok=true){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(ok?'ok':'err');setTimeout(()=>t.style.display='none',3500)}
+function updateStats(){document.getElementById('sc-p').textContent=Object.keys(patients).length+' ';document.getElementById('sc-a').textContent=Object.keys(appts).length+' '}
+function nav(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('vis'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('vis');
+  btn.classList.add('on');
+  document.getElementById('toast').style.display='none';
+  if(id==='book'){refreshPatSel();buildSympGrid()}
+  if(id==='queue')renderQueue();
+  if(id==='patients')renderPats();
+  if(id==='depts')renderDepts();
+}
+function doRegister(){
+  const nm=document.getElementById('rn').value.trim();
+  const ag=parseInt(document.getElementById('ra').value);
+  const gn=document.getElementById('rg').value;
+  const ct=document.getElementById('rc').value.trim();
+  const bg=document.getElementById('rb').value;
+  const ad=document.getElementById('raddr').value.trim();
+  if(!nm||!ag||!gn||!ct||!bg||!ad){toast('Please fill in all fields.',false);return}
+  const id='P'+String(pCtr++).padStart(4,'0');
+  patients[id]={id,name:nm,age:ag,gender:gn,contact:ct,bloodGroup:bg,address:ad};
+  toast('Patient registered — '+id+' · '+nm);
+  updateStats();
+  ['rn','ra','rc','raddr'].forEach(f=>document.getElementById(f).value='');
+  document.getElementById('rg').value='';document.getElementById('rb').value='';
+}
+function refreshPatSel(){
+  const s=document.getElementById('bpid');
+  s.innerHTML='<option value="">Choose a patient...</option>';
+  Object.values(patients).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.id+' — '+p.name+' ('+p.age+'y)';s.appendChild(o)});
+}
+function buildSympGrid(){
+  selSymps=[];
+  const g=document.getElementById('symp-grid');g.innerHTML='';
+  SYMPS.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='schip';d.textContent=s.d;d.dataset.i=i;
+    d.onclick=()=>{d.classList.toggle('sel');selSymps=d.classList.contains('sel')?[...selSymps,i]:selSymps.filter(x=>x!==i)};
+    g.appendChild(d);
+  });
+}
+function doAnalyse(){
+  if(!document.getElementById('bpid').value){toast('Select a patient first.',false);return}
+  if(!selSymps.length){toast('Select at least one symptom.',false);return}
+  const sc={};selSymps.forEach(i=>{const k=SYMPS[i].k;sc[k]=(sc[k]||0)+1});
+  const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  const pk=sorted[0][0];const pd=gd(pk);
+  document.getElementById('analysis-out').innerHTML=sorted.map(([k,c],idx)=>`<div class="analysis-item"><div class="a-dot${idx===0?' top':''}"></div><div class="a-dept">${gd(k).n}</div><div class="a-cnt">${c} symptom${c>1?'s':''}</div></div>`).join('');
+  document.getElementById('rec-out').innerHTML=`<div class="rec-card" data-pk="${pk}"><div class="rec-eyebrow">Recommended department</div><div class="rec-dept">${pd.n}</div><div class="rec-meta">${pd.doc} &nbsp;·&nbsp; Room ${pd.room} &nbsp;·&nbsp; ~${pd.wait} min base wait</div></div>`;
+  goStep(2);
+}
+function doBook(){
+  const pid=document.getElementById('bpid').value;
+  const pat=patients[pid];
+  const pk=document.querySelector('[data-pk]').dataset.pk;
+  const dept=gd(pk);
+  queues[pk].push(pid);
+  const pos=queues[pk].length;
+  const token=pk.substring(0,4)+'-'+String(pos).padStart(3,'0');
+  const id='APT'+String(aCtr++).padStart(5,'0');
+  const now=new Date();
+  const fmt=now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+', '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const ew=Math.round((pos-1)*8+dept.wait);
+  appts[id]={id,pid,patName:pat.name,deptKey:pk,token,at:fmt,status:'WAITING'};
+  document.getElementById('book-done').innerHTML=`
+    <div class="token-wrap"><div class="token-eyebrow">Your token</div><div class="token-num">${token}</div><div class="token-meta">Queue position ${pos} &nbsp;·&nbsp; Est. wait ~${ew} min</div></div>
+    <div class="info-card">
+      <div class="row"><span class="k">Appointment ID</span><span class="v">${id}</span></div>
+      <div class="row"><span class="k">Patient</span><span class="v">${pat.name}, ${pat.age}y</span></div>
+      <div class="row"><span class="k">Department</span><span class="v">${dept.n}</span></div>
+      <div class="row"><span class="k">Doctor</span><span class="v">${dept.doc}</span></div>
+      <div class="row"><span class="k">Room</span><span class="v">${dept.room}</span></div>
+      <div class="row"><span class="k">Date / Time</span><span class="v">${fmt}</span></div>
+      <div class="row"><span class="k">Status</span><span class="v"><span class="pill pill-wait">Waiting</span></span></div>
+    </div>`;
+  goStep(3);updateStats();
+}
+function resetBook(){goStep(1);buildSympGrid();refreshPatSel()}
+function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));document.getElementById('bs'+n).classList.add('on')}
+function doView(){
+  const id=document.getElementById('vid').value.trim().toUpperCase();
+  const ap=appts[id];const out=document.getElementById('view-out');const vact=document.getElementById('view-actions');
+  if(!ap){out.innerHTML='<div style="font-size:13px;color:var(--color-text-secondary);padding:.5rem 0">Appointment not found.</div>';vact.style.display='none';curAppt=null;return}
+  const dept=gd(ap.deptKey);const pat=patients[ap.pid];
+  const q=queues[ap.deptKey];const pos=q.indexOf(ap.pid)+1;
+  const ew=pos>0?Math.round((pos-1)*8+dept.wait):0;
+  const pillMap={WAITING:'pill-wait',IN_PROGRESS:'pill-prog',COMPLETED:'pill-done',CANCELLED:'pill-canc'};
+  out.innerHTML=`<div class="info-card">
+    <div class="row"><span class="k">Appointment ID</span><span class="v">${ap.id}</span></div>
+    <div class="row"><span class="k">Patient</span><span class="v">${ap.patName}${pat?' ('+pat.age+'y)':''}</span></div>
+    <div class="row"><span class="k">Department</span><span class="v">${dept.n}</span></div>
+    <div class="row"><span class="k">Doctor</span><span class="v">${dept.doc}</span></div>
+    <div class="row"><span class="k">Room</span><span class="v">${dept.room}</span></div>
+    <div class="row"><span class="k">Token</span><span class="v" style="font-family:'DM Serif Display',serif;font-size:16px;color:var(--teal800)">${ap.token}</span></div>
+    <div class="row"><span class="k">Date / Time</span><span class="v">${ap.at}</span></div>
+    <div class="row"><span class="k">Status</span><span class="v"><span class="pill ${pillMap[ap.status]||'pill-wait'}">${ap.status.replace('_',' ').toLowerCase()}</span></span></div>
+    ${pos>0?`<div class="row"><span class="k">Queue position</span><span class="v">${pos} · Est. ~${ew} min</span></div>`:''}
+  </div>`;
+  curAppt=id;vact.style.display='block';
+}
+function setStatus(s){if(!curAppt)return;appts[curAppt].status=s;toast('Status updated to: '+s.replace('_',' ').toLowerCase());doView()}
+function renderQueue(){
+  const max=Math.max(...DEPTS.map(d=>queues[d.k].length),1);
+  document.getElementById('queue-out').innerHTML=DEPTS.map(d=>{
+    const c=queues[d.k].length;const pct=Math.round((c/max)*100);
+    return `<div class="dept-row"><div class="dept-dot" style="background:${c>0?'var(--teal400)':'var(--gray100)'}"></div><div class="dept-info"><div class="dept-name">${d.n}</div><div class="dept-doc">${d.doc}</div></div><div class="qbar-wrap"><div class="qbar"><div class="qbar-fill" style="width:${pct}%"></div></div><span style="font-size:12px;color:var(--color-text-secondary);min-width:14px;text-align:right">${c}</span></div><div class="dept-room">Room ${d.room}<br><span style="font-size:11px;color:var(--color-text-tertiary)">${d.wait} min base</span></div></div>`;
+  }).join('');
+}
+function renderPats(){
+  const vals=Object.values(patients);
+  const el=document.getElementById('pts-out');
+  if(!vals.length){el.innerHTML='<div class="empty">No patients registered yet.</div>';return}
+  el.innerHTML=vals.map((p,i)=>{
+    const ini=p.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const av=AVIA[i%3];
+    return `<div class="pat-row"><div class="avi ${av}">${ini}</div><div class="pat-info"><div class="pat-name">${p.name}</div><div class="pat-meta">${p.age}y · ${p.gender} · ${p.bloodGroup} · ${p.contact}</div></div><div class="id-tag">${p.id}</div></div>`;
+  }).join('');
+}
+function renderDepts(){
+  document.getElementById('depts-out').innerHTML=DEPTS.map(d=>`<div class="dept-row"><div class="dept-dot"></div><div class="dept-info"><div class="dept-name">${d.n}</div><div class="dept-doc">${d.doc}</div></div><div class="dept-room">Room ${d.room}<br><span style="font-size:11px;color:var(--color-text-tertiary)">${d.wait} min base</span></div></div>`).join('');
+}
+updateStats();buildSympGrid();
+</script>

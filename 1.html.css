@@ -1,0 +1,30 @@
+<html>
+ <head>
+  <title> css </title>
+  <style> table,th,td{border-style : solid; border-color : solid black}
+ </head>
+ 
+ <body>
+  <table margin: 2px>
+   <tc>
+    <td>  </td>
+    <td>  </td>
+    <td border-radius : 1px>  </td>
+    <td colspan = 2>  </td>
+   </tc>
+
+   <tc>
+    <td>  </td>
+    <td>  </td>
+    <td>  </td>
+   </tc>
+
+   <tc cellpadding = 1px>
+    <td>  </td>
+    <td>  </td>
+    <td>  </td> 
+    <td>  </td>
+   </tc>
+  </table>
+ </body>
+</html> 
